@@ -13,7 +13,7 @@ class Updateinventory_transactionsRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**

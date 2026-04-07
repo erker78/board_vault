@@ -15,6 +15,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             MaterialSeeder::class,
+            LocationSeeder::class,
+            BoardSeeder::class,
+            InventoryTransactionSeeder::class,
         ]);
     }
 }

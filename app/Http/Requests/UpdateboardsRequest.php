@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\boards;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateboardsRequest extends FormRequest
 {
@@ -13,7 +15,7 @@ class UpdateboardsRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +26,29 @@ class UpdateboardsRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'board_code' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('boards', 'board_code')->ignore($this->route('board')),
+            ],
+            'material_id' => ['required', 'integer', 'exists:materials,id'],
+            'location_id' => ['required', 'integer', 'exists:locations,id'],
+            'length_mm' => ['required', 'integer', 'min:1', 'max:100000'],
+            'width_mm' => ['required', 'integer', 'min:1', 'max:100000'],
+            'thickness_mm' => ['required', 'integer', 'min:1', 'max:10000'],
+            'status' => ['required', Rule::in(array_keys(boards::statusOptions()))],
+            'inbound_at' => ['nullable', 'date'],
+            'last_moved_at' => ['nullable', 'date'],
+            'note' => ['nullable', 'string', 'max:2000'],
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'board_code' => strtoupper(trim((string) $this->input('board_code'))),
+            'note' => $this->filled('note') ? trim((string) $this->input('note')) : null,
+        ]);
     }
 }

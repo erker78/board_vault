@@ -2,6 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\boards;
+use App\Models\inventory_transactions;
+use App\Models\locations;
+use App\Models\materials;
+use App\Models\User;
+use App\Policies\BoardsPolicy;
+use App\Policies\InventoryTransactionsPolicy;
+use App\Policies\LocationsPolicy;
+use App\Policies\MaterialsPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -13,7 +22,10 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        boards::class => BoardsPolicy::class,
+        inventory_transactions::class => InventoryTransactionsPolicy::class,
+        locations::class => LocationsPolicy::class,
+        materials::class => MaterialsPolicy::class,
     ];
 
     /**
@@ -25,6 +37,8 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::define('manage-users', function (User $user) {
+            return $user->isAdmin();
+        });
     }
 }

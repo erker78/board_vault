@@ -9,6 +9,11 @@ use Illuminate\Http\Request;
 
 class MaterialsController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(materials::class, 'material');
+    }
+
     public function index(Request $request)
     {
         $keyword = trim((string) $request->input('keyword'));
@@ -58,7 +63,7 @@ class MaterialsController extends Controller
 
         return redirect()
             ->route('materials.edit', $material)
-            ->with('status', 'Material created successfully.');
+            ->with('status', __('ui.material_created'));
     }
 
     public function edit(materials $material)
@@ -74,18 +79,20 @@ class MaterialsController extends Controller
 
         return redirect()
             ->route('materials.edit', $material)
-            ->with('status', 'Material updated successfully.');
+            ->with('status', __('ui.material_updated'));
     }
 
     public function toggleActive(materials $material)
     {
+        $this->authorize('update', $material);
+
         $material->update([
             'is_active' => ! $material->is_active,
         ]);
 
         $message = $material->is_active
-            ? 'Material activated successfully.'
-            : 'Material deactivated successfully.';
+            ? __('ui.material_activated')
+            : __('ui.material_deactivated');
 
         return redirect()
             ->route('materials.index')

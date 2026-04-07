@@ -10,6 +10,13 @@ class BoardsPolicy
 {
     use HandlesAuthorization;
 
+    public function before(User $user, $ability)
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+    }
+
     /**
      * Determine whether the user can view any models.
      *
@@ -18,7 +25,7 @@ class BoardsPolicy
      */
     public function viewAny(User $user)
     {
-        //
+        return true;
     }
 
     /**
@@ -30,7 +37,7 @@ class BoardsPolicy
      */
     public function view(User $user, boards $boards)
     {
-        //
+        return true;
     }
 
     /**
@@ -41,7 +48,7 @@ class BoardsPolicy
      */
     public function create(User $user)
     {
-        //
+        return false;
     }
 
     /**
@@ -53,7 +60,7 @@ class BoardsPolicy
      */
     public function update(User $user, boards $boards)
     {
-        //
+        return false;
     }
 
     /**
@@ -65,7 +72,7 @@ class BoardsPolicy
      */
     public function delete(User $user, boards $boards)
     {
-        //
+        return false;
     }
 
     /**
@@ -77,7 +84,7 @@ class BoardsPolicy
      */
     public function restore(User $user, boards $boards)
     {
-        //
+        return false;
     }
 
     /**
@@ -89,6 +96,6 @@ class BoardsPolicy
      */
     public function forceDelete(User $user, boards $boards)
     {
-        //
+        return false;
     }
 }

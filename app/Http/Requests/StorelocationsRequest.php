@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorelocationsRequest extends FormRequest
 {
@@ -13,7 +14,7 @@ class StorelocationsRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +25,25 @@ class StorelocationsRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'code' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('locations', 'code'),
+            ],
+            'name' => ['required', 'string', 'max:255'],
+            'note' => ['nullable', 'string', 'max:2000'],
+            'is_active' => ['nullable', 'boolean'],
         ];
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'code' => strtoupper(trim((string) $this->input('code'))),
+            'name' => trim((string) $this->input('name')),
+            'note' => $this->filled('note') ? trim((string) $this->input('note')) : null,
+            'is_active' => $this->boolean('is_active', true),
+        ]);
     }
 }

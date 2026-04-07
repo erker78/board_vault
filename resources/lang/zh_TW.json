@@ -1,0 +1,21 @@
+{
+  "A new verification link has been sent to the email address you provided during registration.": "\u65b0\u7684\u9a57\u8b49\u9023\u7d50\u5df2\u5bc4\u9001\u5230\u4f60\u8a3b\u518a\u6642\u63d0\u4f9b\u7684\u96fb\u5b50\u90f5\u4ef6\u3002",
+  "Already registered?": "\u5df2\u7d93\u6709\u5e33\u865f\u4e86\uff1f",
+  "Confirm Password": "\u78ba\u8a8d\u5bc6\u78bc",
+  "Confirm": "\u78ba\u8a8d",
+  "Email Password Reset Link": "\u5bc4\u9001\u91cd\u8a2d\u5bc6\u78bc\u9023\u7d50",
+  "Email": "\u96fb\u5b50\u90f5\u4ef6",
+  "Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.": "\u5fd8\u8a18\u5bc6\u78bc\u4e86\u55ce\uff1f\u6c92\u554f\u984c\uff0c\u8acb\u8f38\u5165\u4f60\u7684\u96fb\u5b50\u90f5\u4ef6\uff0c\u6211\u5011\u6703\u5bc4\u9001\u91cd\u8a2d\u5bc6\u78bc\u9023\u7d50\u7d66\u4f60\u3002",
+  "Forgot your password?": "\u5fd8\u8a18\u5bc6\u78bc\uff1f",
+  "Log in": "\u767b\u5165",
+  "Log Out": "\u767b\u51fa",
+  "Name": "\u59d3\u540d",
+  "Password": "\u5bc6\u78bc",
+  "Register": "\u8a3b\u518a",
+  "Remember me": "\u8a18\u4f4f\u6211",
+  "Resend Verification Email": "\u91cd\u65b0\u5bc4\u9001\u9a57\u8b49\u4fe1",
+  "Reset Password": "\u91cd\u8a2d\u5bc6\u78bc",
+  "Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn't receive the email, we will gladly send you another.": "\u611f\u8b1d\u8a3b\u518a\u3002\u5728\u958b\u59cb\u4f7f\u7528\u524d\uff0c\u8acb\u5148\u9ede\u64ca\u6211\u5011\u5bc4\u5230\u4f60\u4fe1\u7bb1\u7684\u9a57\u8b49\u9023\u7d50\u3002\u5982\u679c\u6c92\u6709\u6536\u5230\uff0c\u6211\u5011\u53ef\u4ee5\u518d\u6b21\u5bc4\u9001\u3002",
+  "This is a secure area of the application. Please confirm your password before continuing.": "\u9019\u662f\u53d7\u4fdd\u8b77\u7684\u5340\u57df\uff0c\u8acb\u5148\u78ba\u8a8d\u4f60\u7684\u5bc6\u78bc\u518d\u7e7c\u7e8c\u3002",
+  "Verify Email Address": "\u9a57\u8b49\u96fb\u5b50\u90f5\u4ef6"
+}

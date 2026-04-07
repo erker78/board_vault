@@ -12,6 +12,9 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_OPERATOR = 'operator';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -21,6 +24,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -41,4 +45,27 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public static function roleOptions()
+    {
+        return [
+            self::ROLE_ADMIN => __('ui.role_admin'),
+            self::ROLE_OPERATOR => __('ui.role_operator'),
+        ];
+    }
+
+    public function isAdmin()
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isOperator()
+    {
+        return $this->role === self::ROLE_OPERATOR;
+    }
+
+    public function inventoryTransactions()
+    {
+        return $this->hasMany(inventory_transactions::class, 'operator_user_id');
+    }
 }

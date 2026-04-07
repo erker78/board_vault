@@ -10,6 +10,13 @@ class InventoryTransactionsPolicy
 {
     use HandlesAuthorization;
 
+    public function before(User $user, $ability)
+    {
+        if ($user->isAdmin()) {
+            return true;
+        }
+    }
+
     /**
      * Determine whether the user can view any models.
      *
@@ -18,7 +25,7 @@ class InventoryTransactionsPolicy
      */
     public function viewAny(User $user)
     {
-        //
+        return true;
     }
 
     /**
@@ -30,7 +37,7 @@ class InventoryTransactionsPolicy
      */
     public function view(User $user, inventory_transactions $inventoryTransactions)
     {
-        //
+        return true;
     }
 
     /**
@@ -41,7 +48,7 @@ class InventoryTransactionsPolicy
      */
     public function create(User $user)
     {
-        //
+        return true;
     }
 
     /**
@@ -53,7 +60,7 @@ class InventoryTransactionsPolicy
      */
     public function update(User $user, inventory_transactions $inventoryTransactions)
     {
-        //
+        return false;
     }
 
     /**
@@ -65,7 +72,7 @@ class InventoryTransactionsPolicy
      */
     public function delete(User $user, inventory_transactions $inventoryTransactions)
     {
-        //
+        return false;
     }
 
     /**
@@ -77,7 +84,7 @@ class InventoryTransactionsPolicy
      */
     public function restore(User $user, inventory_transactions $inventoryTransactions)
     {
-        //
+        return false;
     }
 
     /**
@@ -89,6 +96,6 @@ class InventoryTransactionsPolicy
      */
     public function forceDelete(User $user, inventory_transactions $inventoryTransactions)
     {
-        //
+        return false;
     }
 }
